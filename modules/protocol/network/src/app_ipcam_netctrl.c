@@ -27,7 +27,9 @@
 #include "app_ipcam_vi.h"
 #include "app_ipcam_vpss.h"
 #include "app_ipcam_venc.h"
+#ifdef CONFIG_MODULE_IRCUT
 #include "app_ipcam_ircut.h"
+#endif
 #ifdef RTSP_SUPPORT
 #include "app_ipcam_rtsp.h"
 #endif
@@ -312,12 +314,14 @@ static int GetWsAddrCallBack(void* param, const char* cmd, const char* val)
 
     //FIXME: Only one websocket connection is supported.
     // if (g_wsi == NULL) {
-        if (app_ipcam_LocalIP_Get("eth0", ip) != 0) {
-            if (app_ipcam_LocalIP_Get("wlan0", ip) != 0)
-                printf("Error: [%s][%d] getlocalIP [eth0/wlan0] failed!\n",
-                    __func__, __LINE__);
+        if (app_ipcam_LocalIP_Get("usb0", ip) != 0) {
+            if (app_ipcam_LocalIP_Get("eth0", ip) != 0) {
+                if (app_ipcam_LocalIP_Get("wlan0", ip) != 0)
+                    printf("Error: [%s][%d] getlocalIP [usb0/eth0/wlan0] failed!\n",
+                        __func__, __LINE__);
+            }
         }
-        printf("getlocalIP [eth0/wlan0] %s\n", ip);
+        printf("getlocalIP [usb0/eth0/wlan0] %s\n", ip);
     // }
 
     CVI_NET_AddCgiResponse(param, "ws://%s:8000", ip);
@@ -969,7 +973,9 @@ static int ImagePage_Set_IRCut_Auto(int value)
 {
     printf("enter: %s, %d\n", __func__, value);
     s_irCut = value;
+#ifdef CONFIG_MODULE_IRCUT
     app_ipcam_IRCutMode_Select(value);
+#endif
     return 0;
 }
 
@@ -977,7 +983,9 @@ static int ImagePage_Set_IRCut_Manual(int value, int state)
 {
     printf("enter: %s, %d\n", __func__, value);
     s_irCut = value;
+#ifdef CONFIG_MODULE_IRCUT
     app_ipcam_IRCutMode_ManualCtrl(value, state);
+#endif
     return 0;
 }
 
@@ -2822,16 +2830,9 @@ static int app_ipcam_IcgiRegister_OTA()
 int app_ipcam_NetCtrl_Init()
 {
     printf("app_ipcam_NetCtrl_Init\n");
-    // char path[] = "/mnt/sd/www";
-    CVI_CHAR OriginalCwd[128];
-    if (getcwd(OriginalCwd, sizeof(OriginalCwd)) == NULL) {
-        APP_PROF_LOG_PRINT(LEVEL_ERROR, "getcwd() error \n");
-    }
-    CVI_SIZE_T Size = strlen(OriginalCwd) + strlen("/www") + 1;
-    CVI_CHAR *path = malloc(Size);
-    snprintf(path, Size, "%s/www", OriginalCwd);
+    // Use /usr/share/www as the web root directory
+    CVI_CHAR *path = "/usr/share/www";
     CVI_NET_SetVideoPath(path);
-    free(path);
 
     app_ipcam_IcgiRegister_Preview();
     app_ipcam_IcgiRegister_Image();

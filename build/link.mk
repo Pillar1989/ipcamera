@@ -135,6 +135,8 @@ endif
 JPEG-TUBRO = -lturbojpeg
 
 LIBS-$(CONFIG_MODULE_TDL) += -L$(TDL_PATH)/install/$(SOC_SEGMENT)/lib
+LIBS-$(CONFIG_MODULE_TDL) += -L$(TDL_PATH)/build/$(SOC_SEGMENT)/build/$(SOC_SEGMENT)/_deps/kaldi-native-fbank-src
+LIBS-$(CONFIG_MODULE_TDL) += -L$(TDL_PATH)/build/$(SOC_SEGMENT)/_deps/kissfft-build
 LIBS-$(CONFIG_MODULE_TDL) += -L$(OUTPUT_DIR)/tpu_$(SDK_VER)/cvitek_tpu_sdk/lib
 LIBS-$(CONFIG_MODULE_TDL) += -L$(OUTPUT_DIR)/tpu_$(SDK_VER)/cvitek_tpu_sdk/libsophon-0.4.9/lib
 LIBS-$(CONFIG_MODULE_TDL) += -L$(OUTPUT_DIR)/tpu_$(SDK_VER)/cvitek_ive_sdk/lib
@@ -143,11 +145,12 @@ ifeq ($(CONFIG_STATIC_COMPILER_SUPPORT), y) # AI libs static link
   TPU := -lcvikernel-static -lcviruntime-static -lcnpy -lcvimath-static -lz
   IVE := -lcvi_ive
   TEAISP := -lteaisp
+  KALDI := -lkaldi-native-fbank-core -lkissfft-float
   ifeq ($(TARGET_MACHINE),$(filter $(TARGET_MACHINE), arm-linux-gnueabihf aarch64-linux-gnu))
     OPENCV += -ltegra_hal -littnotify
   endif
   OPENCV +=  -lopencv_core -lopencv_imgcodecs -lopencv_imgproc -llibjpeg-turbo -llibwebp -llibpng -llibtiff -llibopenjp2 -lzlib -latomic
-  LIBS-$(CONFIG_MODULE_TDL) += -Wl,--start-group -Wl,--allow-multiple-definition $(AISDK) $(IVE) $(TPU) $(OPENCV) $(JPEG-TUBRO) $(TEAISP) -Wl,--end-group
+  LIBS-$(CONFIG_MODULE_TDL) += -Wl,--start-group -Wl,--allow-multiple-definition $(AISDK) $(IVE) $(TPU) $(OPENCV) $(JPEG-TUBRO) $(TEAISP) $(KALDI) -Wl,--end-group
 else
   AISDK := -ltdl_core
   TPU := -lcnpy  -lcvikernel  -lcvimath  -lcviruntime  -lz

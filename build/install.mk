@@ -161,4 +161,37 @@ ifeq ($(CONFIG_RESOURCE_INSTALL_SBM_CV1812H_GC4653),y)
 	@cp -rf $(APP_RESOURCE_DIR)/parameter/sbm/cv1812h_gc4653.ini $(APP_INSTALL_DIR)/param_config.ini
 endif
 
+# Install to buildroot overlay if BR_OVERLAY_DIR is defined
+install_overlay:
+ifdef BR_OVERLAY_DIR
+	@echo "Installing ipcamera files to BR_OVERLAY_DIR: $(BR_OVERLAY_DIR)"
+	@mkdir -p $(BR_OVERLAY_DIR)/usr/bin
+	@mkdir -p $(BR_OVERLAY_DIR)/mnt/data/models
+	@mkdir -p $(BR_OVERLAY_DIR)/mnt/data
+	@if [ -f "$(SRCTREE)/install/ipcamera" ]; then \
+		cp -fv $(SRCTREE)/install/ipcamera $(BR_OVERLAY_DIR)/usr/bin/; \
+	fi
+	@if [ -d "$(SRCTREE)/install/cv181x" ]; then \
+		mkdir -p $(BR_OVERLAY_DIR)/mnt/data/models/cv181x; \
+		cp -rfv $(SRCTREE)/install/cv181x/* $(BR_OVERLAY_DIR)/mnt/data/models/cv181x/; \
+	fi
+	@if [ -d "$(SRCTREE)/install/cv180x" ]; then \
+		mkdir -p $(BR_OVERLAY_DIR)/mnt/data/models/cv180x; \
+		cp -rfv $(SRCTREE)/install/cv180x/* $(BR_OVERLAY_DIR)/mnt/data/models/cv180x/; \
+	fi
+	@if [ -f "$(SRCTREE)/install/param_config.ini" ]; then \
+		cp -fv $(SRCTREE)/install/param_config.ini $(BR_OVERLAY_DIR)/mnt/data/; \
+	fi
+	@if [ -f "$(SRCTREE)/install/model_factory.json" ]; then \
+		cp -fv $(SRCTREE)/install/model_factory.json $(BR_OVERLAY_DIR)/mnt/data/; \
+	fi
+	@if [ -d "$(SRCTREE)/install/www" ]; then \
+		mkdir -p $(BR_OVERLAY_DIR)/usr/share; \
+		cp -rfv $(SRCTREE)/install/www $(BR_OVERLAY_DIR)/usr/share/; \
+	fi
+else
+	@echo "BR_OVERLAY_DIR not defined, skipping overlay installation"
+endif
+
+
 

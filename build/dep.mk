@@ -31,7 +31,7 @@ DEFS-$(CONFIG_MODULE_MEDIA_BLACKLIGHT) += -DBLACKLIGHT_SUPPORT
 DEFS-$(CONFIG_MODULE_NETWORK)        += -DWEB_SOCKET
 DEFS-$(CONFIG_MODULE_CLOUD)          += -DCLOUD_SUPPORT
 DEFS-$(CONFIG_MODULE_AKYCLOUD)       += -DAKYCLOUD_SUPPORT
-DEFS-$(CONFIG_MODULE_MEDIA_MBUF)     += -DMBUF_SUPPORT
+DEFS-$(CONFIG_MODULE_MBUF)           += -DMBUF_SUPPORT
 DEFS-$(CONFIG_MODULE_PERIPHERAL)     += -DPERIPHERAL_SUPPORT
 DEFS-y                               += $(KBUILD_DEFINES)
 
@@ -95,7 +95,7 @@ INCS-$(CONFIG_MODULE_COMMON)           += -I$(SRCTREE)/modules/common/include
 INCS-$(CONFIG_MODULE_MEDIA_VI)         += -I$(SRCTREE)/modules/media/include/vi
 INCS-$(CONFIG_MODULE_MEDIA_VPSS)       += -I$(SRCTREE)/modules/media/include/vpss
 INCS-$(CONFIG_MODULE_MEDIA_VENC)       += -I$(SRCTREE)/modules/media/include/venc
-INCS-$(CONFIG_MODULE_MEDIA_MBUF)       += -I$(SRCTREE)/modules/media/include/mbuf
+INCS-$(CONFIG_MODULE_MBUF)             += -I$(SRCTREE)/modules/media/include/mbuf
 INCS-$(CONFIG_MODULE_MEDIA_OSD)        += -I$(SRCTREE)/modules/media/include/osd
 INCS-$(CONFIG_MODULE_MEDIA_VO)         += -I$(SRCTREE)/modules/media/include/vo
 INCS-$(CONFIG_MODULE_MEDIA_AUDIO)      += -I$(SRCTREE)/modules/media/include/audio

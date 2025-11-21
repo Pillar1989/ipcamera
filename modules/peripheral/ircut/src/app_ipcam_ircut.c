@@ -31,8 +31,8 @@ typedef struct APP_PARAM_IRCUT_CFG_T {
 } APP_PARAM_IRCUT_CFG_S;
 
 static APP_PARAM_IRCUT_CFG_S g_stIrCutCfg = {
-    .sDayBinPath = "/mnt/cfg/param/cvi_sdr_bin",
-    .sNightBinPath = "/mnt/cfg/param/cvi_sdr_ir_bin",
+    .sDayBinPath = "/mnt/cfg/param/ov_ov5647_sdr.bin",
+    .sNightBinPath = "/mnt/cfg/param/ov_ov5647_sdr_ir.bin",
 };
 
 APP_PARAM_IRCUT_CFG_S *g_pstIrCutCfg = &g_stIrCutCfg;

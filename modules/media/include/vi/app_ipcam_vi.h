@@ -24,7 +24,7 @@ extern "C"
 #define PQ_BIN_NIGHT_COLOR  "/mnt/data/cvi_night_color_bin"
 #define PQ_BIN_WDR          "/mnt/data/cvi_wdr_bin"
 #else
-#define PQ_BIN_SDR          "/mnt/cfg/param/cvi_sdr_bin"
+#define PQ_BIN_SDR          "/mnt/cfg/param/ov_ov5647_sdr.bin"
 #define PQ_BIN_IR           "/mnt/cfg/param/cvi_sdr_ir_bin"
 #define PQ_BIN_NIGHT_COLOR  "/mnt/cfg/param/cvi_night_color_bin"
 #define PQ_BIN_WDR          "/mnt/cfg/param/cvi_wdr_bin"

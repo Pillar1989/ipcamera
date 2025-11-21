@@ -1,7 +1,7 @@
 SHELL = /bin/bash
 SRCTREE := $(CURDIR)
 TARGET_OUT_DIR := $(CURDIR)/out
-TOPTARGETS := all clean install clean_all
+TOPTARGETS := all clean install install_overlay clean_all
 TOPSUBDIRS := ipcamera
 
 
